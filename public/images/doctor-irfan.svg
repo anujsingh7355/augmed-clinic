@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="28" fill="#FAF5F0"/>
+  <circle cx="318" cy="88" r="72" fill="#FFEDD5"/>
+  <circle cx="88" cy="332" r="64" fill="#FED7AA" fill-opacity="0.45"/>
+  <!-- Coat -->
+  <path d="M80 398C86 308 132 264 200 264C268 264 314 308 320 398H80Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M170 264L200 326L230 264H170Z" fill="#EA580C"/>
+  <path d="M170 264L142 332L178 338L200 326L170 264Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M230 264L258 332L222 338L200 326L230 264Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Stethoscope around collar -->
+  <path d="M150 272C146 312 162 346 200 346C238 346 254 312 250 272" stroke="#22252A" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="200" cy="356" r="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="4"/>
+  <!-- Neck -->
+  <rect x="178" y="226" width="44" height="46" rx="18" fill="#DDA988"/>
+  <!-- Face -->
+  <path d="M148 154C148 120 170 100 200 100C230 100 252 120 252 154V184C252 218 228 240 200 240C172 240 148 218 148 184V154Z" fill="#E8B796"/>
+  <!-- Hair & Light Beard -->
+  <path d="M146 150C146 112 170 90 200 90C230 90 254 112 254 150C244 128 224 120 200 120C176 120 156 128 146 150Z" fill="#22252A"/>
+  <path d="M154 190C156 218 176 238 200 238C224 238 244 218 246 190C238 208 220 218 200 218C180 218 162 208 154 190Z" fill="#22252A" fill-opacity="0.18"/>
+  <!-- Eyes & Smile -->
+  <circle cx="179" cy="168" r="4.5" fill="#22252A"/>
+  <circle cx="221" cy="168" r="4.5" fill="#22252A"/>
+  <path d="M185 200C194 208 206 208 215 200" stroke="#8C4A3B" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

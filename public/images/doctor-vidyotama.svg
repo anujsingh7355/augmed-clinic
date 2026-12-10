@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="28" fill="#FAF5F0"/>
+  <circle cx="320" cy="80" r="70" fill="#FFEDD5"/>
+  <circle cx="80" cy="340" r="65" fill="#FED7AA" fill-opacity="0.5"/>
+  <!-- Hair back -->
+  <path d="M132 162C132 112 162 82 200 82C238 82 268 112 268 162V245H132V162Z" fill="#2D2424"/>
+  <!-- Lab Coat & Shoulders -->
+  <path d="M84 398C88 312 132 268 200 268C268 268 312 312 316 398H84Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M168 268L200 326L232 268H168Z" fill="#FB923C"/>
+  <path d="M168 268L142 332L178 338L200 326L168 268Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M232 268L258 332L222 338L200 326L232 268Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Neck -->
+  <rect x="180" y="232" width="40" height="44" rx="18" fill="#E6B89C"/>
+  <!-- Face -->
+  <path d="M150 158C150 124 172 104 200 104C228 104 250 124 250 158V188C250 220 228 242 200 242C172 242 150 220 150 188V158Z" fill="#F0C7AD"/>
+  <!-- Hair front -->
+  <path d="M148 156C150 116 176 96 204 96C232 96 254 118 252 156C240 132 222 126 196 130C172 134 156 144 148 156Z" fill="#2D2424"/>
+  <!-- Eyes & Smile -->
+  <circle cx="180" cy="172" r="4.5" fill="#22252A"/>
+  <circle cx="220" cy="172" r="4.5" fill="#22252A"/>
+  <path d="M185 204C194 213 206 213 215 204" stroke="#B45349" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Dental Badge -->
+  <rect x="234" y="326" width="44" height="24" rx="6" fill="#FFF7ED" stroke="#F97316"/>
+  <path d="M256 332C252 332 249 334 249 337C249 340 251 342 252 345C253 347 254 347 255 344C256 342 256 342 257 344C258 347 259 347 260 345C261 342 263 340 263 337C263 334 260 332 256 332Z" fill="#EA580C"/>
+</svg>

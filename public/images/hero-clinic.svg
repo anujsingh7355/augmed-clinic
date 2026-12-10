@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7F2"/>
+      <stop offset="55%" stop-color="#FAF3EB"/>
+      <stop offset="100%" stop-color="#F5E8DC"/>
+    </linearGradient>
+    <linearGradient id="coralCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#E86048"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#22252A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="800" height="540" rx="28" fill="url(#bgSky)"/>
+  <circle cx="670" cy="110" r="140" fill="#FED7AA" fill-opacity="0.35"/>
+  <circle cx="120" cy="430" r="110" fill="#FDBA74" fill-opacity="0.22"/>
+
+  <!-- Clinic Architectural Frame -->
+  <g filter="url(#softShadow)">
+    <rect x="70" y="95" width="460" height="350" rx="22" fill="#FFFFFF"/>
+    <rect x="70" y="95" width="460" height="62" rx="22" fill="#FFF7ED"/>
+    <rect x="70" y="135" width="460" height="22" fill="#FFF7ED"/>
+  </g>
+
+  <!-- Reception Header & Emblem -->
+  <rect x="100" y="112" width="32" height="32" rx="9" fill="url(#coralCard)"/>
+  <path d="M113 120H119V125H124V131H119V136H113V131H108V125H113V120Z" fill="#FFFFFF"/>
+  <rect x="144" y="119" width="128" height="10" rx="5" fill="#22252A" fill-opacity="0.82"/>
+  <rect x="144" y="135" width="84" height="7" rx="3.5" fill="#E86048" fill-opacity="0.65"/>
+  <rect x="415" y="116" width="90" height="24" rx="12" fill="#FFEDD5"/>
+  <circle cx="431" cy="128" r="5" fill="#16A34A"/>
+  <rect x="442" y="124" width="48" height="8" rx="4" fill="#9A3412"/>
+
+  <!-- Consultation & Pharmacy Counters -->
+  <rect x="100" y="182" width="190" height="135" rx="16" fill="#FAF5F0" stroke="#F1E4D8" stroke-width="1.5"/>
+  <circle cx="145" cy="224" r="22" fill="#FFEDD5"/>
+  <path d="M145 214V234M135 224H155" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="180" y="212" width="86" height="10" rx="5" fill="#22252A" fill-opacity="0.8"/>
+  <rect x="180" y="229" width="66" height="7" rx="3.5" fill="#64748B" fill-opacity="0.55"/>
+  <rect x="118" y="264" width="154" height="34" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="130" y="276" width="80" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="225" y="274" width="34" height="14" rx="7" fill="url(#coralCard)"/>
+
+  <!-- Pharmacy Shelf Panel -->
+  <rect x="310" y="182" width="195" height="135" rx="16" fill="#FAF5F0" stroke="#F1E4D8" stroke-width="1.5"/>
+  <rect x="330" y="204" width="155" height="10" rx="5" fill="#E2D5C8"/>
+  <rect x="338" y="188" width="22" height="18" rx="4" fill="#FB923C"/>
+  <rect x="368" y="185" width="18" height="21" rx="4" fill="#FDBA74"/>
+  <rect x="394" y="190" width="26" height="16" rx="4" fill="#EA580C"/>
+  <rect x="428" y="186" width="20" height="20" rx="4" fill="#14B8A6"/>
+  <rect x="456" y="189" width="20" height="17" rx="4" fill="#F59E0B"/>
+
+  <rect x="330" y="248" width="155" height="10" rx="5" fill="#E2D5C8"/>
+  <rect x="340" y="230" width="24" height="20" rx="5" fill="#0EA5E9"/>
+  <rect x="372" y="228" width="20" height="22" rx="5" fill="#F97316"/>
+  <rect x="400" y="232" width="28" height="18" rx="5" fill="#FB7185"/>
+  <rect x="436" y="229" width="22" height="21" rx="5" fill="#22C55E"/>
+
+  <rect x="330" y="276" width="155" height="24" rx="8" fill="#FFFFFF"/>
+  <circle cx="348" cy="288" r="6" fill="#EA580C"/>
+  <rect x="362" y="284" width="102" height="8" rx="4" fill="#475569" fill-opacity="0.5"/>
+
+  <!-- Reception Desk Front -->
+  <rect x="100" y="340" width="405" height="80" rx="16" fill="url(#coralCard)"/>
+  <rect x="124" y="360" width="160" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="124" y="382" width="110" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="380" y="358" width="102" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.2"/>
+  <path d="M412 373V387M405 380H419" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="430" y="376" width="38" height="8" rx="4" fill="#FFFFFF"/>
+
+  <!-- Floating Right Card: OPD & Stethoscope -->
+  <g filter="url(#softShadow)">
+    <rect x="485" y="135" width="245" height="165" rx="22" fill="#FFFFFF"/>
+    <circle cx="536" cy="185" r="24" fill="#FFF7ED"/>
+    <path d="M527 177C527 183 531 188 536 188C541 188 545 183 545 177M536 188V195C536 198 539 200 542 200C545 200 547 198 547 195V191" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="547" cy="189" r="3" fill="#EA580C"/>
+    <rect x="572" y="172" width="128" height="10" rx="5" fill="#22252A"/>
+    <rect x="572" y="189" width="90" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="512" y="226" width="190" height="24" rx="8" fill="#FAF5F0"/>
+    <rect x="524" y="234" width="96" height="8" rx="4" fill="#EA580C" fill-opacity="0.7"/>
+    <rect x="512" y="258" width="190" height="24" rx="8" fill="#FAF5F0"/>
+    <rect x="524" y="266" width="112" height="8" rx="4" fill="#475569" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Floating Bottom Right Card: 24x7 Pharmacy Badge -->
+  <g filter="url(#softShadow)">
+    <rect x="505" y="325" width="225" height="130" rx="22" fill="#22252A"/>
+    <circle cx="554" cy="378" r="24" fill="url(#coralCard)"/>
+    <path d="M544 378H564M554 368V388" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="592" y="362" width="108" height="11" rx="5.5" fill="#FFFFFF"/>
+    <rect x="592" y="382" width="84" height="8" rx="4" fill="#FDBA74"/>
+    <rect x="530" y="416" width="175" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="542" y="421" width="100" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.65"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="28" fill="#FAF5F0"/>
+  <circle cx="88" cy="84" r="68" fill="#FFEDD5"/>
+  <circle cx="322" cy="330" r="70" fill="#FED7AA" fill-opacity="0.45"/>
+  <!-- Hair -->
+  <circle cx="200" cy="152" r="68" fill="#1F242D"/>
+  <!-- Coat -->
+  <path d="M84 398C88 312 132 268 200 268C268 268 312 312 316 398H84Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M168 268L200 326L232 268H168Z" fill="#E86048"/>
+  <path d="M168 268L142 332L178 338L200 326L168 268Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M232 268L258 332L222 338L200 326L232 268Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Neck -->
+  <rect x="180" y="232" width="40" height="44" rx="18" fill="#E5B698"/>
+  <!-- Face -->
+  <path d="M150 158C150 124 172 104 200 104C228 104 250 124 250 158V188C250 220 228 242 200 242C172 242 150 220 150 188V158Z" fill="#F2CBB2"/>
+  <path d="M148 156C150 116 174 96 200 96C228 96 250 116 252 154C236 130 212 126 196 126C174 126 158 140 148 156Z" fill="#1F242D"/>
+  <!-- Glasses & Smile -->
+  <rect x="162" y="160" width="32" height="22" rx="8" stroke="#334155" stroke-width="2.5" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="206" y="160" width="32" height="22" rx="8" stroke="#334155" stroke-width="2.5" fill="#FFFFFF" fill-opacity="0.2"/>
+  <line x1="194" y1="170" x2="206" y2="170" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="178" cy="171" r="4" fill="#22252A"/>
+  <circle cx="222" cy="171" r="4" fill="#22252A"/>
+  <path d="M185 204C194 213 206 213 215 204" stroke="#B45349" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- ID Badge -->
+  <rect x="234" y="326" width="44" height="24" rx="6" fill="#FFF7ED" stroke="#E86048"/>
+  <circle cx="256" cy="338" r="5" fill="#E86048"/>
+</svg>
