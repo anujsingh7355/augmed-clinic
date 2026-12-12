@@ -1,0 +1,213 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ClinicSettings {
+  id                      Int      @id @default(1)
+  businessName            String   @default("AUGMED Clinic & Pharmacy")
+  tagline                 String   @default("Your Health, Our Priority")
+  phone                   String   @default("9555387695")
+  whatsappNumber          String   @default("919555387695")
+  email                   String   @default("contact@augmed.health")
+  website                 String   @default("www.augmed.health")
+  address                 String   @default("J-684 Awas Vikas, Kalyanpur, Kanpur Nagar, Near Brahmadev Chauraha, Uttar Pradesh, India")
+  announcementText        String   @default("24×7 Pharmacy Available • Dental & General Physician OPD: Morning 10:00 AM – 2:00 PM | Evening 4:00 PM – 8:00 PM")
+  announcementEnabled     Boolean  @default(true)
+  pharmacyLabel           String   @default("24×7 Pharmacy")
+  pharmacyHours           String   @default("Open 24 Hours, 7 Days a Week")
+  morningOpdHours         String   @default("10:00 AM – 2:00 PM")
+  eveningOpdHours         String   @default("4:00 PM – 8:00 PM")
+  servicesJson            String   @default("[]")
+  onlineSalesEnabled      Boolean  @default(true)
+  autoConfirmAppointments Boolean  @default(false)
+  deliveryFee             Float    @default(40)
+  freeDeliveryThreshold   Float    @default(499)
+  codEnabled              Boolean  @default(true)
+  payAtStoreEnabled       Boolean  @default(true)
+  razorpayEnabled         Boolean  @default(true)
+  emailNotifyEnabled      Boolean  @default(false)
+  whatsappNotifyEnabled   Boolean  @default(true)
+  updatedAt               DateTime @updatedAt
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  role         String   @default("CUSTOMER") // ADMIN | CUSTOMER
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+}
+
+model Doctor {
+  id             String               @id @default(cuid())
+  slug           String               @unique
+  name           String
+  specialty      String
+  qualifications String
+  bio            String               @default("")
+  imageUrl       String?
+  availableDays  String               @default("[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\"]")
+  morningSlots   String               @default("[\"10:00 AM\",\"10:30 AM\",\"11:00 AM\",\"11:30 AM\",\"12:00 PM\",\"12:30 PM\",\"01:00 PM\",\"01:30 PM\"]")
+  eveningSlots   String               @default("[\"04:00 PM\",\"04:30 PM\",\"05:00 PM\",\"05:30 PM\",\"06:00 PM\",\"06:30 PM\",\"07:00 PM\",\"07:30 PM\"]")
+  isActive       Boolean              @default(true)
+  sortOrder      Int                  @default(0)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  schedules      DoctorDateSchedule[]
+  appointments   Appointment[]
+}
+
+model DoctorDateSchedule {
+  id          String   @id @default(cuid())
+  doctorId    String
+  date        String   // YYYY-MM-DD
+  isAvailable Boolean  @default(true)
+  customSlots String?  // Optional JSON array overriding default slots for this date
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  doctor      Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, date])
+}
+
+model Appointment {
+  id                String   @id @default(cuid())
+  referenceCode     String   @unique
+  verificationCode  String
+  doctorId          String
+  patientName       String
+  patientPhone      String
+  patientEmail      String?
+  appointmentDate   String   // YYYY-MM-DD
+  timeSlot          String
+  reason            String?
+  privacyConsent    Boolean  @default(false)
+  status            String   @default("PENDING") // PENDING | CONFIRMED | COMPLETED | CANCELLED | NO_SHOW
+  activeSlotKey     String?  @unique // "<doctorId>|<date>|<timeSlot>" while active to prevent double booking
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  doctor            Doctor   @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+
+  @@index([doctorId, appointmentDate])
+  @@index([status])
+}
+
+model Product {
+  id                   String      @id @default(cuid())
+  slug                 String      @unique
+  name                 String
+  brand                String
+  category             String
+  description          String
+  packSize             String
+  price                Float?
+  stockQuantity        Int         @default(0)
+  reorderThreshold     Int         @default(10)
+  inStock              Boolean     @default(true)
+  requiresPrescription Boolean     @default(false)
+  isFeatured           Boolean     @default(false)
+  isDemo               Boolean     @default(true)
+  isPublished          Boolean     @default(true)
+  isArchived           Boolean     @default(false)
+  imageUrl             String?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  orderItems           OrderItem[]
+
+  @@index([category])
+  @@index([isArchived, isPublished])
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  orderNumber       String      @unique
+  userId            String?
+  customerName      String
+  customerPhone     String
+  customerEmail     String?
+  fulfillmentType   String      @default("DELIVERY") // DELIVERY | PICKUP
+  deliveryAddress   String?
+  paymentMethod     String      // COD | PAY_AT_STORE | RAZORPAY
+  paymentStatus     String      @default("UNPAID") // UNPAID | PENDING | PAID | FAILED | REFUNDED
+  orderStatus       String      @default("PENDING") // PENDING | PHARMACIST_REVIEW | CONFIRMED | PACKED | OUT_FOR_DELIVERY | READY_FOR_PICKUP | COMPLETED | CANCELLED
+  subtotal          Float
+  deliveryFee       Float
+  totalAmount       Float
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  prescriptionRef   String?
+  notes             String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  user              User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items             OrderItem[]
+
+  @@index([orderStatus])
+  @@index([paymentStatus])
+  @@index([customerPhone])
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  productId   String
+  productName String
+  packSize    String
+  unitPrice   Float
+  quantity    Int
+  lineTotal   Float
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+model PrescriptionSubmission {
+  id              String    @id @default(cuid())
+  referenceCode   String    @unique
+  patientName     String
+  patientPhone    String
+  patientEmail    String?
+  fileUrl         String
+  notes           String?
+  requestedItems  String?
+  status          String    @default("PENDING_PHARMACIST_REVIEW") // PENDING_PHARMACIST_REVIEW | APPROVED | REJECTED | FULFILLED
+  reviewerNotes   String?
+  reviewedBy      String?
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model ContactEnquiry {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  email       String?
+  subject     String
+  message     String
+  enquiryType String   @default("GENERAL") // GENERAL | PHARMACY_ENQUIRY | APPOINTMENT_HELP
+  productId   String?
+  status      String   @default("NEW") // NEW | IN_PROGRESS | RESOLVED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  entityType String
+  entityId   String?
+  details    String
+  createdAt  DateTime @default(now())
+}
