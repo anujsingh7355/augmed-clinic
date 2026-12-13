@@ -1,5 +1,5 @@
 import { prisma } from "./db";
-import { hashPassword } from "./auth";
+import { hashPassword, verifyPassword } from "./auth";
 import { CLINIC_SERVICES } from "./clinic-utils";
 
 let seedPromise: Promise<void> | null = null;
@@ -53,23 +53,47 @@ async function runSeed(): Promise<void> {
     });
   }
 
-  // 2. Default Admin User (from env or dev default)
-  const adminEmail = process.env.ADMIN_SEED_EMAIL || "admin@augmed.health";
+  // 2. Default Admin User (synced from env so admin credential updates apply cleanly)
+  const adminEmail = (process.env.ADMIN_SEED_EMAIL || "admin@augmed.health")
+    .trim()
+    .toLowerCase();
   const adminPassword = process.env.ADMIN_SEED_PASSWORD || "AugmedAdmin#2026";
-  const existingAdmin = await prisma.user.findFirst({
-    where: { role: "ADMIN" },
+  const existingTargetAdmin = await prisma.user.findUnique({
+    where: { email: adminEmail },
   });
 
-  if (!existingAdmin) {
-    await prisma.user.upsert({
-      where: { email: adminEmail },
-      update: {},
-      create: {
-        name: "AUGMED Clinic Admin",
-        email: adminEmail,
-        phone: "9555387695",
-        passwordHash: hashPassword(adminPassword),
+  if (!existingTargetAdmin) {
+    const legacyAdmin = await prisma.user.findFirst({
+      where: { role: "ADMIN" },
+    });
+    if (legacyAdmin) {
+      await prisma.user.update({
+        where: { id: legacyAdmin.id },
+        data: {
+          email: adminEmail,
+          passwordHash: hashPassword(adminPassword),
+        },
+      });
+    } else {
+      await prisma.user.create({
+        data: {
+          name: "AUGMED Clinic Admin",
+          email: adminEmail,
+          phone: "9555387695",
+          passwordHash: hashPassword(adminPassword),
+          role: "ADMIN",
+        },
+      });
+    }
+  } else if (
+    existingTargetAdmin.role !== "ADMIN" ||
+    !verifyPassword(adminPassword, existingTargetAdmin.passwordHash)
+  ) {
+    await prisma.user.update({
+      where: { id: existingTargetAdmin.id },
+      data: {
         role: "ADMIN",
+        passwordHash: hashPassword(adminPassword),
       },
     });
   }
